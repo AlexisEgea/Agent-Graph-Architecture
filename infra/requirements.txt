@@ -1,0 +1,5 @@
+fastapi==0.141.1
+uvicorn==0.52.1
+websockets==15.0.1
+python-dotenv==1.2.5
+debugpy==1.8.23
