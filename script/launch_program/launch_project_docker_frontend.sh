@@ -1,0 +1,44 @@
+#!/bin/bash
+
+project_directory="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+compose_file="$project_directory/infra/docker/compose.yml"
+env_file="$project_directory/infra/env"
+
+source "$project_directory/script/utils/docker_loader.sh"
+
+echo "-----------------------------------------------------------------------------"
+echo "|                    Launch Frontend (docker)                               |"
+echo "| Author : Alexis EGEA                                                      |"
+echo "-----------------------------------------------------------------------------"
+echo
+
+echo "Project directory: $project_directory"
+echo "Compose file: $compose_file"
+echo "Env file: $env_file"
+echo
+
+if [ ! -f "$env_file" ]; then
+  echo "Env file not found: $env_file"
+  read -p "Press any key to close the terminal window..."
+  exit 1
+fi
+
+echo "_____________________________________________________________________________"
+echo "Checking Docker..."
+if ! ensure_docker_running; then
+  read -p "Press any key to close the terminal window..."
+  exit 1
+fi
+echo
+
+echo "_____________________________________________________________________________"
+echo "Launching frontend..."
+echo "docker compose --env-file infra/env -f infra/docker/compose.yml up --build frontend"
+echo
+cd "$project_directory" || {
+  echo "Failed to enter project directory: $project_directory"
+  read -p "Press any key to close the terminal window..."
+  exit 1
+}
+
+docker compose --env-file "$env_file" -f "$compose_file" up --build frontend
