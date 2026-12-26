@@ -38,13 +38,17 @@ The helper scripts start Docker Desktop automatically when the engine is not run
 
 ## Run
 
-Frontend:
+The launch commands pass `infra/env` to Docker with `--env-file`.
+
+___
+
+### Frontend
 
 ```bash
 bash script/launch_program/launch_project_docker_frontend.sh
 ```
 
-Or:
+or
 
 ```bash
 docker compose --env-file infra/env -f infra/docker/compose.yml up --build frontend
@@ -52,47 +56,53 @@ docker compose --env-file infra/env -f infra/docker/compose.yml up --build front
 
 The frontend is published on [http://127.0.0.1:8080](http://127.0.0.1:8080). After the page connects, the app loads `username` from `infra/env` with dotenv, logs `hello world user` three times, and the UI shows each line.
 
-Backend:
+___
+
+### Backend
 
 ```bash
 bash script/launch_program/launch_project_docker_backend.sh
 ```
 
-Or:
+or
 
 ```bash
 docker compose --env-file infra/env -f infra/docker/compose.yml up --build backend
 ```
 
-Frontend debug:
+## Debug
+
+___
+
+### Frontend
 
 ```bash
 bash script/launch_program/launch_project_docker_frontend_debug.sh
 ```
 
-Or:
+or
 
 ```bash
 docker compose --env-file infra/env -f infra/docker/compose.yml -f infra/docker/compose.debug.yml up --build frontend
 ```
 
-The frontend waits for the debugger on port `5678`. In VS Code / Cursor, start **Python: Debug Docker Frontend**.
+The frontend waits for the debugger on port `5678`. In VS Code/Cursor, start **Python: Debug Docker Frontend**.
 
-Backend debug:
+___
+
+### Backend
 
 ```bash
 bash script/launch_program/launch_project_docker_backend_debug.sh
 ```
 
-Or:
+or
 
 ```bash
 docker compose --env-file infra/env -f infra/docker/compose.yml -f infra/docker/compose.debug.yml up --build backend
 ```
 
-The backend waits for the debugger on port `5679`. In VS Code / Cursor, start **Python: Debug Docker Backend**.
-
-The launch commands pass `infra/env` to Docker with `--env-file`.
+The backend waits for the debugger on port `5679`. In VS Code/Cursor, start **Python: Debug Docker Backend**.
 
 ## Remove the images
 
