@@ -1,0 +1,37 @@
+services:
+  frontend:
+    ports:
+      - "8080:8080"
+      - "5678:5678"
+    volumes:
+      - ../../src:/app/src
+      - ../../infra/env:/app/infra/env:ro
+    command:
+      [
+        "python",
+        "-Xfrozen_modules=off",
+        "-m",
+        "debugpy",
+        "--listen",
+        "0.0.0.0:5678",
+        "--wait-for-client",
+        "src/communication/main.py",
+      ]
+
+  backend:
+    ports:
+      - "5679:5679"
+    volumes:
+      - ../../src:/app/src
+      - ../../infra/env:/app/infra/env:ro
+    command:
+      [
+        "python",
+        "-Xfrozen_modules=off",
+        "-m",
+        "debugpy",
+        "--listen",
+        "0.0.0.0:5679",
+        "--wait-for-client",
+        "src/backend/main.py",
+      ]
