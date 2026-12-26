@@ -1,0 +1,26 @@
+name: agent-graph-architecture
+
+services:
+  frontend:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+    image: app:local
+    ports:
+      - "8080:8080"
+    env_file:
+      - ../env
+    volumes:
+      - ../../infra/env:/app/infra/env:ro
+    command: ["python", "src/communication/main.py"]
+
+  backend:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+    image: app-backend:local
+    env_file:
+      - ../env
+    volumes:
+      - ../../infra/env:/app/infra/env:ro
+    command: ["python", "src/backend/main.py"]
