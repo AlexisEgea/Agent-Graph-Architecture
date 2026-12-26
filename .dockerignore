@@ -1,0 +1,9 @@
+.git
+.gitignore
+.vscode
+venv
+**/__pycache__
+**/*.pyc
+documentation
+script
+README.md
