@@ -1,0 +1,20 @@
+/* Header title bar. */
+
+.header {
+  box-sizing: border-box;
+  min-height: var(--bar-min-height);
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  border-radius: var(--control-radius);
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
